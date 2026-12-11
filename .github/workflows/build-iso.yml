@@ -23,10 +23,6 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Extract project source bundle
-        shell: bash
-        run: tar -xzf hardos-lite-0.1.tar.gz --strip-components=1 -C "$GITHUB_WORKSPACE"
-
       - name: Reclaim runner disk space
         shell: bash
         run: |
@@ -76,15 +72,15 @@ jobs:
                 file
               apt-get clean
               rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*.deb /tmp/*
-              ./scripts/preflight.sh
-              ./scripts/build-iso.sh
+              bash scripts/preflight.sh
+              bash scripts/build-iso.sh
             '
 
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
         with:
           name: HardOS-Lite-0.1-ISO
-          path: '*.hybrid.iso'
+          path: '*.iso'
           if-no-files-found: error
           retention-days: 7
 
@@ -93,6 +89,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: HardOS-Lite-0.1-build-log
-          path: build.log
+          path: logs/build.log
           if-no-files-found: ignore
           retention-days: 7
