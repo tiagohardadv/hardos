@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+lb config noauto \
+  --mode debian \
+  --distribution trixie \
+  --architectures amd64 \
+  --binary-images iso-hybrid \
+  --archive-areas "main non-free-firmware" \
+  --debian-installer false \
+  --apt-recommends true \
+  --apt-indices false \
+  --memtest none \
+  --iso-application "HardOS Lite" \
+  --iso-publisher "HardOS Project" \
+  --iso-volume "HARDOS_LITE_01" \
+  --bootappend-live "boot=live components locales=pt_BR.UTF-8 keyboard-layouts=br"
